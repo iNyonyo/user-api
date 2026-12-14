@@ -33,8 +33,10 @@ class UserController {
         try {
             const users = await db.orm.public.User.all();
 
+            const safeUsers = users.map(({ password, ...user }) => user);
+
             return response.status(200).json({
-                data: users
+                data: safeUsers
             });
         } catch {
             return response.sendStatus(500);
@@ -60,8 +62,10 @@ class UserController {
                 return response.sendStatus(404);
             }
 
+            const { password, ...safeUser } = user;
+
             return response.status(200).json({
-                data: user
+                data: safeUser
             });
         } catch {
             return response.sendStatus(500);
@@ -90,9 +94,11 @@ class UserController {
                 password: hashedPassword
             });
 
+            const { password, ...safeUser } = user;
+
             return response.status(201).json({
                 message: "User Created",
-                data: user
+                data: safeUser
             });
         } catch {
             return response.sendStatus(500);
@@ -130,7 +136,7 @@ class UserController {
                 return response.sendStatus(404);
             }
 
-            const user = await db.orm.public.User
+            await db.orm.public.User
                 .whereUnique({ id })
                 .update({
                     name: body.name,
@@ -139,9 +145,19 @@ class UserController {
                     password: hashedPassword
                 });
 
+            const updatedUser = await db.orm.public.User
+                .whereUnique({ id })
+                .first();
+
+            if (!updatedUser) {
+                return response.sendStatus(404);
+            }
+
+            const { password, ...safeUser } = updatedUser;
+
             return response.status(200).json({
                 message: "User Updated",
-                data: user
+                data: safeUser
             });
         } catch {
             return response.sendStatus(500);
