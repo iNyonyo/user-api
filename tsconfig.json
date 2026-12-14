@@ -4,17 +4,15 @@
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "rootDir": ".",
+    "rootDir": "./src",
     "outDir": "./dist",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "noEmit": true,
     "types": ["node"]
   },
   "include": [
-    "src/**/*.ts",
-    "prisma.config.ts"
+    "src/**/*.ts"
   ]
 }
