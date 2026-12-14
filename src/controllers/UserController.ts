@@ -82,6 +82,26 @@ class UserController {
                 });
             }
 
+            const existingEmail = await db.orm.public.User
+                .where({ email: body.email })
+                .first();
+
+            if (existingEmail) {
+                return response.status(409).json({
+                    message: "Email is already taken"
+                });
+            }
+
+            const existingUsername = await db.orm.public.User
+                .where({ username: body.username })
+                .first();
+
+            if (existingUsername) {
+                return response.status(409).json({
+                    message: "Username is already taken"
+                });
+            }
+
             const salt = await bcrypt.genSalt(10);
 
             const hashedPassword = await bcrypt.hash(body.password, salt);
@@ -134,6 +154,26 @@ class UserController {
 
             if (!existingUser) {
                 return response.sendStatus(404);
+            }
+
+            const emailTaken = await db.orm.public.User
+                .where({ email: body.email })
+                .first();
+
+            if (emailTaken && emailTaken.id !== id) {
+                return response.status(409).json({
+                    message: "Email is already taken"
+                });
+            }
+
+            const usernameTaken = await db.orm.public.User
+                .where({ username: body.username })
+                .first();
+
+            if (usernameTaken && usernameTaken.id !== id) {
+                return response.status(409).json({
+                    message: "Username is already taken"
+                });
             }
 
             await db.orm.public.User
