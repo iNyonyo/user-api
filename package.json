@@ -1,5 +1,5 @@
 {
-  "name": "employee-api",
+  "name": "user-api",
   "version": "1.0.0",
   "type": "module",
   "description": "A basic repo for keeping records of employees",
@@ -22,18 +22,16 @@
   "homepage": "https://github.com/iNyonyo/employee-api#readme",
   "dependencies": {
     "@prisma/client": "^7.10.1",
-    "@types/express": "^5.0.6",
+    "@prisma/orm-postgres": "^8.0.0-rc.28",
     "bcrypt": "^6.0.0",
-    "bcryptjs": "^3.0.3",
-    "express": "^5.3.0",
-    "ts-node": "^10.9.2",
-    "typescript": "^7.0.2"
+    "express": "^5.3.0"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
+    "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
-    "nodemon": "^3.1.14",
     "prisma": "^8.0.0-rc.42",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }
