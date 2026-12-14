@@ -1,6 +1,7 @@
 
 import type { Request, Response } from "express";
 import { db } from "../db/db.js";
+import bcrypt from "bcrypt";
 
 type UserInput = {
     name: string;
@@ -77,11 +78,16 @@ class UserController {
                 });
             }
 
+            const salt = await bcrypt.genSalt(10);
+
+            const hashedPassword = await bcrypt.hash(body.password, salt);
+
+
             const user = await db.orm.public.User.create({
                 name: body.name,
                 email: body.email,
                 username: body.username,
-                password: body.password
+                password: hashedPassword
             });
 
             return response.status(201).json({
@@ -111,6 +117,11 @@ class UserController {
                 });
             }
 
+            const salt = await bcrypt.genSalt(10);
+
+            const hashedPassword = await bcrypt.hash(body.password, salt);
+
+
             const existingUser = await db.orm.public.User
                 .whereUnique({ id })
                 .first();
@@ -125,7 +136,7 @@ class UserController {
                     name: body.name,
                     email: body.email,
                     username: body.username,
-                    password: body.password
+                    password: hashedPassword
                 });
 
             return response.status(200).json({
