@@ -72,7 +72,17 @@ Create a `.env` file using `.env.example` as a template.
 
 Add your PostgreSQL database connection URL and server port.
 
-### 4. Start the development server
+### 4. Run database migrations
+
+Make sure your PostgreSQL database exists and your `DATABASE_URL` is correctly configured in `.env`.
+
+Run the following command to apply the existing migrations and create the database tables:
+
+```bash
+npx prisma db migrate
+```
+
+### 5. Start the development server
 
 ```bash
 npm run dev
