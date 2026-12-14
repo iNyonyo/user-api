@@ -10,6 +10,7 @@ type UserInput = {
     password: string;
 };
 
+
 function isUserInput(body: unknown): body is UserInput {
     if (typeof body !== "object" || body === null) {
         return false;
@@ -18,12 +19,19 @@ function isUserInput(body: unknown): body is UserInput {
     return (
         "name" in body &&
         typeof body.name === "string" &&
+        body.name.trim().length > 0 &&
+
         "email" in body &&
         typeof body.email === "string" &&
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim()) &&
+
         "username" in body &&
         typeof body.username === "string" &&
+        body.username.trim().length > 0 &&
+
         "password" in body &&
-        typeof body.password === "string"
+        typeof body.password === "string" &&
+        body.password.length >= 8
     );
 }
 
