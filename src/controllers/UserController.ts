@@ -10,6 +10,10 @@ type UserInput = {
     password: string;
 };
 
+type LoginInput = {
+    email: string;
+    password: string;
+};
 
 function isUserInput(body: unknown): body is UserInput {
     if (typeof body !== "object" || body === null) {
@@ -32,6 +36,22 @@ function isUserInput(body: unknown): body is UserInput {
         "password" in body &&
         typeof body.password === "string" &&
         body.password.length >= 8
+    );
+}
+
+function isLoginInput(body: unknown): body is LoginInput {
+    if (typeof body !== "object" || body === null) {
+        return false;
+    }
+
+    return (
+        "email" in body &&
+        typeof body.email === "string" &&
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim()) &&
+
+        "password" in body &&
+        typeof body.password === "string" &&
+        body.password.length > 0
     );
 }
 
@@ -126,6 +146,49 @@ class UserController {
 
             return response.status(201).json({
                 message: "User Created",
+                data: safeUser
+            });
+        } catch {
+            return response.sendStatus(500);
+        }
+    };
+
+
+    loginUser = async (request: Request, response: Response) => {
+        try {
+            const body: unknown = request.body;
+
+            if (!isLoginInput(body)) {
+                return response.status(400).json({
+                    message: "Invalid login details"
+                });
+            }
+
+            const user = await db.orm.public.User
+                .where({ email: body.email })
+                .first();
+
+            if (!user) {
+                return response.status(401).json({
+                    message: "Invalid email or password"
+                });
+            }
+
+            const passwordMatches = await bcrypt.compare(
+                body.password,
+                user.password
+            );
+
+            if (!passwordMatches) {
+                return response.status(401).json({
+                    message: "Invalid email or password"
+                });
+            }
+
+            const { password, ...safeUser } = user;
+
+            return response.status(200).json({
+                message: "Login successful",
                 data: safeUser
             });
         } catch {
