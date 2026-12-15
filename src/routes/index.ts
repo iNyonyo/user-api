@@ -6,7 +6,6 @@ const router = Router();
 
 router.get("/users", UserController.getAllUser);
 router.get("/users/:id", UserController.getUser);
-router.post("/users", UserController.createUser);
 router.put("/users/:id", UserController.updateUser);
 router.delete("/users/:id", UserController.deleteUser);
 
