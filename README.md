@@ -4,7 +4,7 @@ A simple REST API built with TypeScript, Express.js, PostgreSQL, and Prisma.
 
 ## Overview
 
-This project is a basic user management API that allows users to be created, retrieved, updated, and deleted.
+This project is a basic user management API that allows users to register, log in, and manage user records.
 
 It was built as a hands-on project to practise backend development with TypeScript and database integration.
 
@@ -15,22 +15,26 @@ It was built as a hands-on project to practise backend development with TypeScri
 - Express.js
 - PostgreSQL
 - Prisma ORM
+- bcrypt
 
 ## Features
 
-- Create a user
+- User registration
+- User login
+- Password hashing with bcrypt
 - Get all users
 - Get a user by ID
 - Update a user
 - Delete a user
 - Validate user input
+- Normalize email addresses
+- Handle duplicate email addresses and usernames
 - Handle invalid IDs and missing users
 
 ## Project Structure
 
 ```text
 user-api/
-├── migrations/
 ├── prisma/
 │   └── schema.prisma
 ├── src/
@@ -42,6 +46,7 @@ user-api/
 │   │   ├── contract.d.ts
 │   │   └── contract.json
 │   ├── routes/
+│   │   ├── authRoutes.ts
 │   │   └── index.ts
 │   └── server.ts
 ├── .env.example
@@ -94,9 +99,17 @@ The server runs on port `5000` by default in the example configuration.
 
 Base URL: `http://localhost:5000/api`
 
+### Authentication
+
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/users` | Create a user |
+| POST | `/auth/register` | Register a new user |
+| POST | `/auth/login` | Log in an existing user |
+
+### Users
+
+| Method | Endpoint | Description |
+|---|---|---|
 | GET | `/users` | Get all users |
 | GET | `/users/:id` | Get a user by ID |
 | PUT | `/users/:id` | Update a user |
