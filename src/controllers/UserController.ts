@@ -15,6 +15,10 @@ type LoginInput = {
     password: string;
 };
 
+function normalizeEmail(email: string): string {
+    return email.trim().toLowerCase();
+}
+
 function isUserInput(body: unknown): body is UserInput {
     if (typeof body !== "object" || body === null) {
         return false;
@@ -110,8 +114,10 @@ class UserController {
                 });
             }
 
+            const email = normalizeEmail(body.email);
+
             const existingEmail = await db.orm.public.User
-                .where({ email: body.email })
+                .where({ email })
                 .first();
 
             if (existingEmail) {
@@ -137,7 +143,7 @@ class UserController {
 
             const user = await db.orm.public.User.create({
                 name: body.name,
-                email: body.email,
+                email,
                 username: body.username,
                 password: hashedPassword
             });
@@ -164,8 +170,10 @@ class UserController {
                 });
             }
 
+            const email = normalizeEmail(body.email);
+
             const user = await db.orm.public.User
-                .where({ email: body.email })
+                .where({ email })
                 .first();
 
             if (!user) {
@@ -214,6 +222,8 @@ class UserController {
                 });
             }
 
+            const email = normalizeEmail(body.email);
+
             const salt = await bcrypt.genSalt(10);
 
             const hashedPassword = await bcrypt.hash(body.password, salt);
@@ -228,7 +238,7 @@ class UserController {
             }
 
             const emailTaken = await db.orm.public.User
-                .where({ email: body.email })
+                .where({ email })
                 .first();
 
             if (emailTaken && emailTaken.id !== id) {
@@ -251,7 +261,7 @@ class UserController {
                 .whereUnique({ id })
                 .update({
                     name: body.name,
-                    email: body.email,
+                    email,
                     username: body.username,
                     password: hashedPassword
                 });
