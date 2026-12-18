@@ -2,6 +2,7 @@
 import type { Request, Response } from "express";
 import { db } from "../db/db.js";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
 type UserInput = {
     name: string;
@@ -193,10 +194,25 @@ class UserController {
                 });
             }
 
+            const secret = process.env["JWT_SECRET"];
+
+            if (!secret) {
+                return response.status(500).json({
+                    message: "JWT secret is not configured"
+                });
+            }
+
+            const token = jwt.sign(
+                { userId: user.id },
+                secret,
+                { expiresIn: "1h" }
+            );
+
             const { password, ...safeUser } = user;
 
             return response.status(200).json({
                 message: "Login successful",
+                token,
                 data: safeUser
             });
         } catch {
