@@ -69,10 +69,13 @@ class UserController {
             const safeUsers = users.map(({ password, ...user }) => user);
 
             return response.status(200).json({
+                message: "Users retrieved successfully",
                 data: safeUsers
             });
         } catch {
-            return response.sendStatus(500);
+            return response.status(500).json({
+                message: "Failed to retrieve users"
+            });
         }
     };
 
@@ -84,7 +87,9 @@ class UserController {
             const id = Number(request.params.id);
 
             if (!Number.isInteger(id) || id <= 0) {
-                return response.sendStatus(400);
+                return response.status(400).json({
+                    message: "Invalid user ID"
+                });
             }
 
             const user = await db.orm.public.User
@@ -92,16 +97,21 @@ class UserController {
                 .first();
 
             if (!user) {
-                return response.sendStatus(404);
+                return response.status(404).json({
+                    message: "User not found"
+                });
             }
 
             const { password, ...safeUser } = user;
 
             return response.status(200).json({
+                message: "User retrieved successfully",
                 data: safeUser
             });
         } catch {
-            return response.sendStatus(500);
+            return response.status(500).json({
+                message: "Failed to retrieve user"
+            });
         }
     };
 
@@ -156,7 +166,9 @@ class UserController {
                 data: safeUser
             });
         } catch {
-            return response.sendStatus(500);
+            return response.status(500).json({
+                message: "Failed to create user"
+            });
         }
     };
 
@@ -216,7 +228,9 @@ class UserController {
                 data: safeUser
             });
         } catch {
-            return response.sendStatus(500);
+            return response.status(500).json({
+                message: "Failed to log in"
+            });
         }
     };
 
@@ -229,7 +243,9 @@ class UserController {
             const body: unknown = request.body;
 
             if (!Number.isInteger(id) || id <= 0) {
-                return response.sendStatus(400);
+                return response.status(400).json({
+                    message: "Invalid user ID"
+                });
             }
 
             if (!isUserInput(body)) {
@@ -250,7 +266,9 @@ class UserController {
                 .first();
 
             if (!existingUser) {
-                return response.sendStatus(404);
+                return response.status(404).json({
+                    message: "User not found"
+                });
             }
 
             const emailTaken = await db.orm.public.User
@@ -287,7 +305,9 @@ class UserController {
                 .first();
 
             if (!updatedUser) {
-                return response.sendStatus(404);
+                return response.status(404).json({
+                    message: "User not found"
+                });
             }
 
             const { password, ...safeUser } = updatedUser;
@@ -297,7 +317,9 @@ class UserController {
                 data: safeUser
             });
         } catch {
-            return response.sendStatus(500);
+            return response.status(500).json({
+                message: "Failed to update user"
+            });
         }
     };
 
@@ -309,7 +331,9 @@ class UserController {
             const id = Number(request.params.id);
 
             if (!Number.isInteger(id) || id <= 0) {
-                return response.sendStatus(400);
+                return response.status(400).json({
+                    message: "Invalid user ID"
+                });
             }
 
             const existingUser = await db.orm.public.User
@@ -317,7 +341,9 @@ class UserController {
                 .first();
 
             if (!existingUser) {
-                return response.sendStatus(404);
+                return response.status(404).json({
+                    message: "User not found"
+                });
             }
 
             await db.orm.public.User
@@ -325,10 +351,12 @@ class UserController {
                 .delete();
 
             return response.status(200).json({
-                message: "User Deleted"
+                message: "User deleted successfully"
             });
         } catch {
-            return response.sendStatus(500);
+            return response.status(500).json({
+                message: "Failed to delete user"
+            });
         }
     };
 }
