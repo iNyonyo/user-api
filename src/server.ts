@@ -7,10 +7,9 @@ const app = express();
 
 app.use(express.json());
 
-app.use("/api", userRoutes);
-
 app.use("/api/auth", authRoutes);
 
+app.use("/api", userRoutes);
 
 app.use((_request, response) => {
     return response.status(404).json({
